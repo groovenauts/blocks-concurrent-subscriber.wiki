@@ -1,3 +1,11 @@
+1. Create database in mysql
+    ```
+    mysql> create database blocks_subscriber_example1
+    ```
+1. Run migration
+    ```bash
+    $ mysql -u root < migrations/up.sql
+    ```
 1. Create `config.json` like this:
     ```json
     {
@@ -12,15 +20,15 @@
       "log-level": "debug"
     }
     ```
-2. Build
+1. Build
     ```bash
     $ go build
     ```
-3. Run
+1. Run
     ```bash
     $ ./blocks-concurrent-subscriber -c config.json
     ```
-4. Publish message in another terminal
+1. Publish message in another terminal
     ```bash
     $ gcloud beta pubsub topics publish projects/proj-dummy-999/topics/pipeline-progress-topic "" --attribute='job_message_id=msgId1,level=info,completed=true,progress=7'
     ```
